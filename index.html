@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main  class="container">
+        <section class="form-section">
+            <h1 id="titulo-principal">Cadastre - se</h1>
+               <form id="form-cadastro" novalidate>
+                <div class="form-group">
+                     <label for="email-usuario">E-mail:</label>
+                    <input type="email" id="email-usuario" placeholder="Ex: seuemail@email.com">
+                    <small class="mensagem-erro" id="msg-erro-usuario"></small>
+                </div>
+                <div class="form-group">
+                    <label for="senha-usuario">Senha:</label>
+                    <input type="password" id="senha-usuario" placeholder="Ex: *********">
+                    <small class="mensagem-erro" id="msg-erro-senha"></small>
+                </div>
+
+                <button type="submit" class="botao">Cadastrar</button>
+               </form>  
+            
+               <a href="login.html">Já tenho uma conta.</a>
+
+        </section>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>
