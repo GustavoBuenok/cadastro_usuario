@@ -1,102 +1,113 @@
-const form = document.getElementById('form-cadastro');
-const inputEmailUsuario = document.getElementById('email-usuario');
-const inputSenhaUsuario = document.getElementById('senha-usuario');
-const msgErroEmail = document.getElementById('msg-erro-usuario');
-const msgErroSenha = document.getElementById('msg-erro-senha');
+console.log("Script carregado!");
 
-form.addEventListener('submit', (event)=> {
-    event.preventDefault();
-    console.log("Tentativa de erro interceptada!");
+// =======================
+// --- CADASTRO ---
+// =======================
+const formCadastro = document.getElementById('form-cadastro');
+if (formCadastro) {
+    const inputEmailUsuario = document.getElementById('email-usuario');
+    const inputSenhaUsuario = document.getElementById('senha-usuario');
+    const msgErroEmail = document.getElementById('msg-erro-usuario');
+    const msgErroSenha = document.getElementById('msg-erro-senha');
 
-    let emailValido = false;
-    let senhaValida = false;
+    formCadastro.addEventListener('submit', (event)=> {
+        event.preventDefault();
+        console.log("Tentativa de cadastro interceptada!");
 
-    const emailValue = inputEmailUsuario.value;
+        let emailValido = false;
+        let senhaValida = false;
 
-    if(emailValue === ""){
-        msgErroEmail.textContent = 'Insira seu email!';
-        inputEmailUsuario.classList.add('input-error');
-        emailValido = false;
-    } else {
-        msgErroEmail.textContent = "";
-        inputEmailUsuario.classList.remove('input-error');
-        emailValido = true;
-    }
+        const emailValue = inputEmailUsuario.value.trim();
+        const senhaValue = inputSenhaUsuario.value.trim();
 
-     const senhaValue = inputSenhaUsuario.value;
+        // Validação email
+        if(emailValue === ""){
+            msgErroEmail.textContent = 'Insira seu email!';
+            inputEmailUsuario.classList.add('input-error');
+            emailValido = false;
+        } else {
+            msgErroEmail.textContent = "";
+            inputEmailUsuario.classList.remove('input-error');
+            emailValido = true;
+        }
 
-    if(senhaValue === ""){
-        msgErroSenha.textContent = 'Crie uma senha válida!';
-        inputSenhaUsuario.classList.add('input-error');
-        senhaValida = false;
-    } else {
-        msgErroSenha.textContent = "";
-        inputSenhaUsuario.classList.remove('input-error');
-        senhaValida = true;
-    }
+        // Validação senha
+        if(senhaValue === ""){
+            msgErroSenha.textContent = 'Crie uma senha válida!';
+            inputSenhaUsuario.classList.add('input-error');
+            senhaValida = false;
+        } else {
+            msgErroSenha.textContent = "";
+            inputSenhaUsuario.classList.remove('input-error');
+            senhaValida = true;
+        }
 
-    if(senhaValida && emailValido){
-        console.log("Dados do formulário válidos! Enviando para o servidor...");
+        // Se tudo ok
+        if(senhaValida && emailValido){
+            console.log("Dados válidos! Salvando no localStorage...");
 
-        const emailMascarado = emailValue.replace(/(.{2})(.*)(@.*)/,
-        (match, inicio, meio, dominio) => inicio + "*".repeat(meio.length) + dominio
-    );
+            // Recupera lista existente ou cria vazia
+            let usuarios = JSON.parse(localStorage.getItem('usuarios')) || [];
 
-        const senhaMascarada = "*".repeat(senhaValue.length)
+            // Verifica se já existe um usuário com o mesmo email
+            const usuarioExistente = usuarios.find(u => u.email === emailValue);
+            if(usuarioExistente){
+                alert("Esse email já está cadastrado!");
+                return;
+            }
 
-        console.log(`Email: ${emailMascarado}`);
-        console.log(`Senha: ${senhaMascarada}`);
+            // Cria novo usuário
+            const novoUsuario = { email: emailValue, senha: senhaValue };
+            usuarios.push(novoUsuario);
+
+            // Salva de volta
+            localStorage.setItem('usuarios', JSON.stringify(usuarios));
+
+            alert("Cadastro realizado com sucesso!");
+            formCadastro.reset();
+        }
+    });
+}
 
 
-         const usuario = { emailValue, senhaValue};
-        localStorage.setItem('usuario', JSON.stringify(usuario));
-
-        alert("Cadastro realizado com sucesso!");
-        form.reset();
-    }
-    //teste se foi cadastrado
-
-//     // Recupera os dados do usuário
-// const usuarioSalvo = JSON.parse(localStorage.getItem('usuario'));
-// console.log(usuarioSalvo);
-
-// // Verifica email e senha
-// if (usuarioSalvo) {
-//     console.log("Email:", usuarioSalvo.email);
-//     console.log("Senha:", usuarioSalvo.senha);
-// } else {
-//     console.log("Nenhum usuário cadastrado.");
-// }
-
-    
-})
-
-// login 
-
+// =======================
+// --- LOGIN ---
+// =======================
 const formLogin = document.getElementById('form-login');
-const emailLogin = document.getElementById('email').value;
-const senhaLogin = document.getElementById('senha').value;
-const erroLoginEmail = document.getElementById('erro-login-email');
-const erroLoginSenha = document.getElementById('erro-login-senha');
+if (formLogin) {
+    const erroLoginEmail = document.getElementById('erro-usuario-login');
+    const erroLoginSenha = document.getElementById('erro-senha-login');
 
-formLogin.addEventListener('submit', (event) =>{
-    event.preventDefault()
+    formLogin.addEventListener('submit', (event) => {
+        event.preventDefault();
+        console.log("Tentativa de login interceptada!");
 
-const usuario = JSON.parse(localStorage.getItem('usuario'));
+        const emailLogin = document.getElementById('email').value.trim();
+        const senhaLogin = document.getElementById('senha').value.trim();
 
-if(!usuario){
-    alert("Nenhum um usuario cadastrado");
-    return
+        // Recupera todos os usuários
+        const usuarios = JSON.parse(localStorage.getItem('usuarios')) || [];
+        console.log("Usuários no localStorage:", usuarios);
+
+        if (usuarios.length === 0) {
+            alert("Nenhum usuário cadastrado");
+            return;
+        }
+
+        // Procura se existe um usuário com o mesmo email e senha
+        const usuarioEncontrado = usuarios.find(u => u.email === emailLogin && u.senha === senhaLogin);
+
+        if (usuarioEncontrado) {
+            alert("Login realizado com sucesso!");
+            // Aqui você pode salvar o usuário logado
+            localStorage.setItem('usuarioLogado', JSON.stringify(usuarioEncontrado));
+            console.log("Usuário logado:", usuarioEncontrado);
+        } else {
+            if (erroLoginEmail) erroLoginEmail.textContent = 'Email ou senha incorretos!';
+            if (erroLoginSenha) erroLoginSenha.textContent = 'Email ou senha incorretos!';
+
+            document.getElementById('email').classList.add('input-error');
+            document.getElementById('senha').classList.add('input-error');
+        }
+    });
 }
-
-if(usuario.emailLogin === emailValue && usuario.senhaLogin === senhaValue){
-    alert("Login realizado com sucesso!");
-}else {
-    erroLoginEmail.textContent = 'Email ou senha incorretos!'
-    emailLogin.classList.add('input-error');
-}
-
-})
-
-
-

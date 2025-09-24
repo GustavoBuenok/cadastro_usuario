@@ -1,9 +1,16 @@
+body{
+    background-color: #0d1117;
+}
+
+a{
+    color: #8b949e;
+}
 .botao {
     display: block;
     margin: 20px auto;
     padding: 10px 20px;
     border: none;
-    background-color: #4a90e2;
+    background-color: #1f6feb;
     color: white;
     border-radius: 5px;
     cursor: pointer;
@@ -11,7 +18,7 @@
 }
 
 .botao:hover {
-    background-color: #357abd;
+    background-color: #1158c7;
 }
 
 .servico-card {
@@ -19,18 +26,18 @@
 }
 
 .container {
-    max-width: 900px;
+    max-width: 600px;
     margin: 40px auto;
     padding: 30px;
-    background-color: #ffffff;
+    background-color:#161b22;
     border-radius: 16px;
     box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    color: firebrick;
+    color:#f0f6fc;
 }
 
 .form-section {
-    background-color: #f9f9f9;
+    background-color: #161b22;
     padding: 20px;
     border-radius: 8px;
     margin-top: 30px;
@@ -41,25 +48,26 @@
 }
 
 .form-group label {
+    color: #8b949e;
     display: block;
     margin-bottom: 5px;
     font-weight: bold;
 }
 
 .form-group input {
-    width: 100%;
+    width: 95%;
     padding: 10px;
     border: 1px solid #ccc;
     border-radius: 4px;
 }
 
 .form-group .input-error {
-    border-color: #e74c3c;
+    border-color: #f85149;
     background-color: #fdd;
 }
 
 .form-group .mensagem-erro {
-    color: #e74c3c;
+    color: #f85149;
     font-size: 12px;
     height: 15px;
     display: block;
